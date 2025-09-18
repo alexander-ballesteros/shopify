@@ -1,0 +1,43 @@
+{% comment %}
+  Renders a custom products submenu for the "PRODUCTS" menu item.
+  Shows products from "main-products" collection plus "All products" option.
+{% endcomment %}
+
+{%- liquid
+  assign main_products_collection = collections['main-products']
+  assign all_products_url = routes.all_products_collection_url
+-%}
+
+<ul
+  id="HeaderMenu-Products-Submenu"
+  class="header__submenu list-menu list-menu--disclosure color-{{ section.settings.menu_color_scheme }} gradient caption-large motion-reduce global-settings-popup"
+  role="list"
+  tabindex="-1"
+>
+  {%- if main_products_collection != blank and main_products_collection.products.size > 0 -%}
+    {%- for product in main_products_collection.products -%}
+      <li>
+        <a
+          id="HeaderMenu-Products-{{ product.handle }}"
+          href="{{ product.url }}"
+          class="header__menu-item list-menu__item link link--text focus-inset caption-large{% if product.current %} list-menu__item--active{% endif %}"
+          {% if product.current %}
+            aria-current="page"
+          {% endif %}
+        >
+          {{ product.title | escape }}
+        </a>
+      </li>
+    {%- endfor -%}
+  {%- endif -%}
+
+  <li>
+    <a
+      id="HeaderMenu-Products-All"
+      href="{{ all_products_url }}"
+      class="header__menu-item list-menu__item link link--text focus-inset caption-large"
+    >
+      All Products
+    </a>
+  </li>
+</ul>

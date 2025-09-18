@@ -1,0 +1,356 @@
+<!-- Destro Videos Section with Mobile Adjustments -->
+<section
+  class="video-section"
+  style="background-image: url('{{ 'PoolBackdropE.png' | file_url }}'); background-size: cover; background-attachment: fixed; background-position: center;"
+>
+  <div class="video-section__overlay">
+    <div class="video-section__container">
+      <div class="video-section__row video-section__row--first">
+        <div
+          class="video-section__column video-section__column--wide"
+          style="background-image: url('{{ 'SwimTowerE.png' | file_url }}'); background-size: cover; background-position: center;"
+        >
+          <a
+            href="javascript:void(0)"
+            class="play-button"
+            onclick="openLightbox('https://www.youtube.com/embed/1TJKbH6--mQ?autoplay=1')"
+            >PLAY NOW ➔</a
+          >
+        </div>
+        <div
+          class="video-section__column video-section__column--wide"
+          style="background-image: url('{{ 'CarmelThumbE.png' | file_url }}'); background-size: cover; background-position: center;"
+        >
+          <a
+            href="javascript:void(0)"
+            class="play-button"
+            onclick="openLightbox('https://www.youtube.com/embed/3Sb8nNuelTo?autoplay=1')"
+            >PLAY NOW ➔</a
+          >
+        </div>
+      </div>
+      <div class="video-section__row video-section__row--second">
+        <div
+          class="video-section__column video-section__column--third"
+          style="background-image: url('{{ 'useandopE.png' | file_url }}'); background-size: cover; background-position: center;"
+        >
+          <a
+            href="javascript:void(0)"
+            class="play-button"
+            onclick="openLightbox('https://www.youtube.com/embed/MexEz5H7djw?autoplay=1')"
+            >PLAY NOW ➔</a
+          >
+        </div>
+        <div
+          class="video-section__column video-section__column--third"
+          style="background-image: url('{{ 'PowerStationE.png' | file_url }}'); background-size: cover; background-position: center;"
+        >
+          <a
+            href="javascript:void(0)"
+            class="play-button"
+            onclick="openLightbox('https://www.youtube.com/embed/LNxYKDT7ECI?autoplay=1')"
+            >PLAY NOW ➔</a
+          >
+        </div>
+        <div
+          class="video-section__column video-section__column--third"
+          style="background-image: url('{{ 'DoubleTowerE.png' | file_url }}'); background-size: cover; background-position: center;"
+        >
+          <a
+            href="javascript:void(0)"
+            class="play-button"
+            onclick="openLightbox('https://www.youtube.com/embed/7Ikr_X1qMeo?autoplay=1')"
+            >PLAY NOW ➔</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Desktop styles - Ensure the video section is visible */
+  .video-section {
+    position: relative;
+    width: 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 0;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  /* Overlay and container always visible */
+  .video-section__overlay {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .video-section__container {
+    width: 70%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .video-section__row {
+    display: flex;
+    width: 100%;
+    gap: 2px;
+  }
+
+  .video-section__row--first .video-section__column--wide {
+    flex: 0 0 calc(50% - 1px);
+    height: 280px;
+    position: relative;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .video-section__row--second .video-section__column--third {
+    flex: 0 0 calc(33.333% - 1px);
+    height: 150px;
+    position: relative;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  /* Mobile video section adjustments - 100vh and single column layout */
+  @media screen and (max-width: 749px) {
+    .video-section {
+      min-height: 100vh;
+      padding: 20px 0;
+    }
+
+    .video-section__container {
+      width: 90%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .video-section__row {
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .video-section__row--first .video-section__column--wide,
+    .video-section__row--second .video-section__column--third {
+      flex: none;
+      width: 100%;
+      height: calc((100vh - 120px) / 5);
+      min-height: 120px;
+    }
+  }
+
+  /* Adjust existing mobile breakpoint to handle small landscape devices better */
+  @media screen and (max-width: 749px) and (max-height: 400px) {
+    .video-section {
+      padding: 15px 0;
+    }
+
+    .video-section__container {
+      width: 95%;
+      gap: 10px;
+    }
+
+    /* Use horizontal layout like desktop for small landscape devices */
+    .video-section__row {
+      flex-direction: row;
+      gap: 10px;
+    }
+
+    .video-section__row--first .video-section__column--wide {
+      flex: 0 0 calc(50% - 5px);
+      height: calc((100vh - 80px) / 2);
+      min-height: 120px;
+    }
+
+    .video-section__row--second .video-section__column--third {
+      flex: 0 0 calc(33.333% - 7px);
+      height: calc((100vh - 80px) / 2);
+      min-height: 120px;
+    }
+  }
+
+  /* Lightbox Base (Hidden by default) */
+  #video-lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    transition: opacity 0.3s ease;
+    opacity: 0;
+  }
+
+  /* Lightbox Active State */
+  #video-lightbox.active {
+    display: flex;
+    opacity: 1;
+  }
+
+  /* Lightbox Video Styles (Large Size, Proportional 16:9) */
+  .lightbox-content {
+    width: 90%;
+    max-width: 1600px;
+    height: 90vh;
+    max-height: 900px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #lightbox-video {
+    width: 100%;
+    height: 100%;
+    border: none;
+    max-width: 100%;
+    max-height: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Mobile Lightbox Adjustments for Horizontal Video */
+  @media screen and (max-width: 749px) {
+    .lightbox-content {
+      width: 95%;
+      height: 60vh;
+      max-height: 400px;
+    }
+
+    #lightbox-video {
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+  }
+
+  /* Play button style */
+  .play-button {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: none;
+    color: #00ffa1;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .play-button:hover {
+    color: #00ff00;
+  }
+</style>
+
+<!-- Lightbox Modal (Hidden by default) -->
+<div id="video-lightbox" onclick="closeLightbox()">
+  <div class="lightbox-content">
+    <iframe id="lightbox-video" src="" frameborder="0" allowfullscreen></iframe>
+  </div>
+</div>
+
+<script>
+  /* Function to open lightbox with the selected video */
+  function openLightbox(videoUrl) {
+    const lightbox = document.getElementById('video-lightbox');
+    const video = document.getElementById('lightbox-video');
+    video.src = videoUrl;
+    lightbox.classList.add('active');
+  }
+
+  /* Function to close lightbox */
+  function closeLightbox() {
+    const lightbox = document.getElementById('video-lightbox');
+    const video = document.getElementById('lightbox-video');
+    lightbox.classList.remove('active');
+    setTimeout(() => {
+      video.src = ''; // Clear the video source to stop playback
+    }, 300);
+  }
+</script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: calc({{ section.settings.padding_top }}px * 0.75);
+    padding-bottom: calc({{ section.settings.padding_bottom }}px  * 0.75);
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="section-{{ section.id }}-padding">
+    {{ section.settings.custom_liquid }}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.custom-liquid.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "liquid",
+      "id": "custom_liquid",
+      "label": "t:sections.custom-liquid.settings.custom_liquid.label",
+      "info": "t:sections.custom-liquid.settings.custom_liquid.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 52
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.custom-liquid.presets.name"
+    }
+  ]
+}
+{% endschema %}

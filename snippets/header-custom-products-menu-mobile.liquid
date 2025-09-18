@@ -1,0 +1,39 @@
+{% comment %}
+  Renders a custom products submenu for mobile for the "PRODUCTS" menu item.
+  Shows products from "main-products" collection plus "All products" option.
+{% endcomment %}
+
+{%- liquid
+  assign main_products_collection = collections['main-products']
+  assign all_products_url = routes.all_products_collection_url
+-%}
+
+{%- if main_products_collection != blank and main_products_collection.products.size > 0 -%}
+  {%- for product in main_products_collection.products -%}
+    <li>
+      <a
+        id="HeaderDrawer-Products-{{ product.handle }}"
+        href="{{ product.url }}"
+        class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if product.current %} menu-drawer__menu-item--active{% endif %}"
+        {% if product.current %}
+          aria-current="page"
+        {% endif %}
+      >
+        {{ product.title | escape }}
+      </a>
+    </li>
+  {%- endfor -%}
+{%- endif -%}
+
+{%- comment -%} All Products link temporarily hidden for mobile {%- endcomment -%}
+{%- comment -%}
+  <li>
+    <a
+      id="HeaderDrawer-Products-All"
+      href="{{ all_products_url }}"
+      class="menu-drawer__menu-item link link--text list-menu__item focus-inset"
+    >
+      All Products
+    </a>
+  </li>
+{%- endcomment -%}
